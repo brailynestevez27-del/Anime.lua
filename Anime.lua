@@ -1,26 +1,22 @@
--- 🟢 Parte 1: GUI con burbuja flotante + fondo anime (Kobayashi Hub)
+
 
 local CoreGui = (gethui and gethui()) or game:GetService("CoreGui")
 
--- Eliminar GUI anterior si existe
 if CoreGui:FindFirstChild("kobayashi-hub") then
     CoreGui["kobayashi-hub"]:Destroy()
 end
 
--- Crear ScreenGui
 local ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = "kobayashi-hub"
 ScreenGui.IgnoreGuiInset = true
 ScreenGui.Parent = CoreGui
 
--- Fondo con imagen de anime
 local Background = Instance.new("ImageLabel", ScreenGui)
 Background.Size = UDim2.fromScale(1,1)
 Background.Image = "rbxassetid://1234567890" -- 🔴 Cambia este ID al de tu imagen anime
 Background.ImageTransparency = 0.15
 Background.BackgroundTransparency = 1
 
--- Panel principal
 local Panel = Instance.new("Frame", ScreenGui)
 Panel.Size = UDim2.fromScale(0.4, 0.5)
 Panel.Position = UDim2.fromScale(0.3, 0.25)
@@ -30,7 +26,6 @@ Panel.BackgroundTransparency = 0.2
 local UICorner = Instance.new("UICorner", Panel)
 UICorner.CornerRadius = UDim.new(0,12)
 
--- Título
 local Title = Instance.new("TextLabel", Panel)
 Title.Text = "🌸 Kobayashi Hub 🌸"
 Title.Size = UDim2.fromScale(1,0.15)
@@ -39,7 +34,6 @@ Title.BackgroundTransparency = 1
 Title.TextColor3 = Color3.fromRGB(255,200,200)
 Title.Font = Enum.Font.FredokaOne
 
--- Burbuja flotante
 local Bubble = Instance.new("ImageButton", ScreenGui)
 Bubble.Size = UDim2.fromScale(0.1,0.1)
 Bubble.Position = UDim2.fromScale(0.05,0.8)
@@ -47,13 +41,12 @@ Bubble.Image = "rbxassetid://1234567890" -- 🔴 Usa la MISMA imagen anime que e
 Bubble.BackgroundTransparency = 1
 Bubble.Draggable = true -- ✅ Movible
 
--- Función para abrir/cerrar panel
+
 local PanelVisible = true
 Bubble.MouseButton1Click:Connect(function()
     PanelVisible = not PanelVisible
     Panel.Visible = PanelVisible
 end)
--- 🔹 PARTE 2: Funciones de Blox Fruits
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage");
 local Players = game:GetService("Players");
@@ -64,19 +57,16 @@ local Player = Players.LocalPlayer
 local Character = Player.Character or Player.CharacterAdded:Wait()
 local HumanoidRootPart = Character:WaitForChild("HumanoidRootPart")
 
--- Ajustes
 local Settings = {
     TweenSpeed = 150,
     FarmDistance = 12,
     BringDistance = 150
 }
 
--- 📌 Función: comprobar si el jugador está vivo
 local function IsAlive(char)
     return char and char:FindFirstChild("Humanoid") and char.Humanoid.Health > 0
 end
 
--- 📌 Función: teletransporte con Tween
 local function TweenTo(targetCFrame)
     if not IsAlive(Character) then return end
     local distance = (HumanoidRootPart.Position - targetCFrame.Position).Magnitude
@@ -94,7 +84,6 @@ local function TweenTo(targetCFrame)
     end
 end
 
--- 📌 Función: traer mobs cercanos
 local function BringMobs(mobsFolder)
     for _, mob in ipairs(mobsFolder:GetChildren()) do
         if mob:FindFirstChild("HumanoidRootPart") and IsAlive(mob) then
@@ -103,7 +92,6 @@ local function BringMobs(mobsFolder)
     end
 end
 
--- 📌 Función: auto farm simple
 local function AutoFarm(mobsFolder)
     while true do
         task.wait(1)
@@ -117,18 +105,14 @@ local function AutoFarm(mobsFolder)
     end
 end
 
--- Ejecutar autofarm
 task.spawn(function()
     local EnemiesFolder = workspace:WaitForChild("Enemies")
     AutoFarm(EnemiesFolder)
 end)
 
 
--- 🔹 PARTE 3: ESP + Hitbox Expandido
-
 local CoreGui = game:GetService("CoreGui")
 
--- 📌 ESP Manager
 local function CreateESP(instance, color)
     local BillboardGui = Instance.new("BillboardGui")
     BillboardGui.Adornee = instance
@@ -147,7 +131,6 @@ local function CreateESP(instance, color)
     BillboardGui.Parent = CoreGui
 end
 
--- 📌 Activar ESP en enemigos
 task.spawn(function()
     local EnemiesFolder = workspace:WaitForChild("Enemies")
     for _, mob in ipairs(EnemiesFolder:GetChildren()) do
@@ -164,7 +147,6 @@ task.spawn(function()
     end)
 end)
 
--- 📌 Hitbox Expandido
 local function ExpandHitbox(mob)
     if mob:FindFirstChild("HumanoidRootPart") then
         mob.HumanoidRootPart.Size = Vector3.new(10, 10, 10)
@@ -175,7 +157,7 @@ local function ExpandHitbox(mob)
     end
 end
 
--- Aplicar hitbox a todos los enemigos actuales y futuros
+
 task.spawn(function()
     local EnemiesFolder = workspace:WaitForChild("Enemies")
     for _, mob in ipairs(EnemiesFolder:GetChildren()) do
